@@ -68,6 +68,7 @@
           '</fieldset>' +
           '<div class="wb-totals"></div>' +
           '<p class="wb-disclaimer">International customers are responsible for any customs duties, import taxes, VAT, brokerage fees, or other charges imposed by their country&rsquo;s customs authorities unless duties and taxes are explicitly stated as prepaid (DDP). See our <a href="' + BASE + 'shipping-policy.html" target="_blank" rel="noopener">Shipping Policy</a> and <a href="' + BASE + 'user-agreement.html" target="_blank" rel="noopener">User Agreement</a>.</p>' +
+          '<div class="wb-turnstile"></div>' +
           '<button type="submit" class="btn wb-pay">Pay securely</button>' +
           '<p class="wb-msg"></p>' +
           '<p class="wb-note">You will be redirected to a secure payment page. Your PayPal or card statement will show &quot;WESTERN BID&quot; as the payee.</p>' +
@@ -180,6 +181,31 @@
     els.totals.innerHTML = h + '<div class="wb-trow wb-total"><span>Total</span><span>' + usd(t.total) + "</span></div>";
   }
 
+  // Проверка Cloudflare Turnstile: включается, только если в products.json есть turnstile_site_key
+  var ts = { id: null, token: "", loading: false };
+  function initTurnstile() {
+    var key = catalog.turnstile_site_key;
+    if (!key || ts.loading) return;
+    ts.loading = true;
+    window.__wbTsReady = function () {
+      ts.id = window.turnstile.render(document.querySelector(".wb-turnstile"), {
+        sitekey: key,
+        appearance: "interaction-only",
+        callback: function (t) { ts.token = t; },
+        "expired-callback": function () { ts.token = ""; },
+        "error-callback": function () { ts.token = ""; }
+      });
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__wbTsReady";
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  function resetTurnstile() {
+    ts.token = "";
+    if (window.turnstile && ts.id !== null) window.turnstile.reset(ts.id);
+  }
+
   function notice(text) {
     els.notice.textContent = text || "";
     els.notice.hidden = !text;
@@ -214,6 +240,7 @@
   }
 
   function openDrawer() {
+    initTurnstile();
     notice("");
     refresh();
     els.overlay.hidden = false; els.drawer.hidden = false; els.fab.hidden = true;
@@ -229,6 +256,11 @@
   async function submit(e) {
     e.preventDefault();
     els.msg.textContent = "";
+    if (catalog.turnstile_site_key && !ts.token) {
+      els.msg.textContent = "The security check has not finished yet. Please wait a moment and try again. " +
+        "If it does not finish, disable ad blockers or use the Buy on Etsy button.";
+      return;
+    }
     els.pay.disabled = true;
     try {
       var customer = {};
@@ -238,7 +270,7 @@
       var r = await fetch(catalog.api + "/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: items, customer: customer, gate: gate })
+        body: JSON.stringify({ items: items, customer: customer, gate: gate, turnstile: ts.token })
       });
       var data = await r.json();
       if (!r.ok) throw new Error(data.error || "error");
@@ -255,6 +287,7 @@
     } catch (err) {
       els.msg.textContent = "Could not start payment: " + err.message;
       els.pay.disabled = false;
+      resetTurnstile();
     }
   }
 
