@@ -363,6 +363,16 @@ def build_shop_item(product, ai_data):
     except (TypeError, ValueError):
         max_qty = DEFAULT_MAX_QTY
 
+    # Optional columns for the automatic commercial invoice
+    def optional_text(key):
+        value = product.get(key)
+        return "" if value is None else str(value).strip()
+
+    try:
+        weight_g = max(0, int(round(float(product.get("Weight g")))))
+    except (TypeError, ValueError):
+        weight_g = 0
+
     listing_id = str(ai_data["listing_id"])
 
     # path from the site root (products.json is read from the root), not from products/
@@ -379,6 +389,10 @@ def build_shop_item(product, ai_data):
         "price": price,
         "shipping": shipping,
         "max_qty": max_qty,
+        "hs_code": optional_text("HS Code"),
+        "weight_g": weight_g,
+        "customs_desc": optional_text("Customs Description"),
+        "customs_desc_ua": optional_text("Customs Description UA"),
         "url": f"products/{listing_id}.html",
         "description": str(product.get("Short Description") or name).strip(),
         "image": image,
