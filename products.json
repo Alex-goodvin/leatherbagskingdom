@@ -2,7 +2,7 @@
   "api": "https://lbk-checkout.rabusten.workers.dev",
   "currency": "USD",
   "shipping_default": "15.00",
-  "shipping_additional_percent": 100,
+  "shipping_additional_percent": 50,
   "turnstile_site_key": "0x4AAAAAAGYvvMwlDb1zZ_M4",
   "products": {
     "1827745902": {
