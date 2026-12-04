@@ -68,6 +68,10 @@
           '</fieldset>' +
           '<div class="wb-totals"></div>' +
           '<p class="wb-disclaimer">International customers are responsible for any customs duties, import taxes, VAT, brokerage fees, or other charges imposed by their country&rsquo;s customs authorities unless duties and taxes are explicitly stated as prepaid (DDP). See our <a href="' + BASE + 'shipping-policy.html" target="_blank" rel="noopener">Shipping Policy</a> and <a href="' + BASE + 'user-agreement.html" target="_blank" rel="noopener">User Agreement</a>.</p>' +
+          '<p class="wb-accept">By clicking &ldquo;Pay securely&rdquo; you accept our ' +
+            '<a href="' + BASE + 'user-agreement.html" target="_blank" rel="noopener">User Agreement</a>, ' +
+            '<a href="' + BASE + 'refund-policy.html" target="_blank" rel="noopener">Refund Policy</a> and ' +
+            '<a href="' + BASE + 'shipping-policy.html" target="_blank" rel="noopener">Shipping Policy</a>.</p>' +
           '<div class="wb-turnstile"></div>' +
           '<button type="submit" class="btn wb-pay">Pay securely</button>' +
           '<p class="wb-msg"></p>' +

@@ -40,3 +40,5 @@
 .wb-notice[hidden] { display: none; }
 .wb-unique { font-size: 13px; color: #555; }
 .wb-turnstile { margin: 10px 0; }
+.wb-accept { margin: 10px 0 6px; font-size: 12px; line-height: 1.45; }
+.wb-accept a { text-decoration: underline; color: inherit; }
