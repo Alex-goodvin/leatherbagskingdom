@@ -302,6 +302,10 @@
     e.preventDefault();
     var id = t.getAttribute("data-buy-now");
     ready.then(function () {
+      if (catalog && !has(id)) {
+        alert("Sorry, this item is no longer available.");
+        return;
+      }
       if (!has(id) || !els.drawer) {
         alert("Online checkout is temporarily unavailable. Please use the Buy on Etsy button.");
         return;
