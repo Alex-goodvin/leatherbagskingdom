@@ -436,16 +436,29 @@
     },
     "4642438562": {
       "name": "Black Leather Belt Pouch, Black Leather Belt Bag, EDC Pocket Organizer, Compact Belt Holster for Men, gift for him",
-      "price": "48.75",
+      "price": "41.25",
       "shipping": "15.00",
       "max_qty": 1,
       "hs_code": "4202310000",
       "weight_g": 0,
-      "customs_desc": "Brown Leather Belt Pouch",
+      "customs_desc": "Black Leather Belt Pouch",
       "customs_desc_ua": "",
       "url": "products/4642438562.html",
       "description": "A hand-stitched brown leather belt pouch designed for convenient EDC carry, keeping everyday essentials organized and easily accessible.",
       "image": "images/edc/4642438562.jpg"
+    },
+    "4646175822": {
+      "name": "Black Leather Belt Pouch, Black Leather Belt Bag, EDC Pocket Organizer, Compact Belt Holster for Men, gift for him",
+      "price": "41.25",
+      "shipping": "15.00",
+      "max_qty": 1,
+      "hs_code": "4202310000",
+      "weight_g": 0,
+      "customs_desc": "Black Leather Belt Pouch",
+      "customs_desc_ua": "",
+      "url": "products/4646175822.html",
+      "description": "A hand-stitched brown leather belt pouch designed for convenient EDC carry, keeping everyday essentials organized and easily accessible.",
+      "image": "images/edc/4646175822.jpg"
     }
   }
 }
